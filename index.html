@@ -103,10 +103,15 @@ footer .sig a:hover{color:var(--ink);text-decoration:underline}
 .ahead table{font-size:13px}
 </style>
 <style>
+.sgad{display:block;margin:22px 0 26px;border-radius:12px;overflow:hidden;line-height:0;box-shadow:0 6px 18px rgba(80,0,20,.18);transition:transform .2s,box-shadow .2s}
+.sgad:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(80,0,20,.26)}
+.sgad:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.sgad img{display:block;width:100%;height:auto}
+.sgad-not{margin:-18px 0 26px;font-size:11.5px;color:var(--muted);text-align:right}
 .wrap{padding:22px 16px 64px}
 h1{margin:0 0 10px}
 h1 .uniName{color:var(--brand)}
-.selrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;margin:0 0 18px}
+.selrow{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0 0 18px}
 .selrow label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
 .selrow input,.selrow select{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
 .selrow select{font-weight:600}
@@ -146,10 +151,9 @@ footer .sig .dev{font-style:normal;font-weight:600}
   <p class="lede">TÜBİTAK Bilim, Teknoloji ve Yenilik Politikaları Daire Başkanlığı'nın 2026 yılında yayımladığı "Üniversitelerin Alan Bazında Yetkinlik Analizi" 200 üniversiteyi 134 alt araştırma alanında, 2021–2024 yayın/atıf ve 2021–2025 TÜBİTAK proje verileriyle karşılaştırmaktadır. Her alan için üniversiteler <b>kalite puanı</b> (0–60; bağıl atıf etkisi, ilk %10 atıf dilimindeki yayın oranı, akademisyen verimliliği, proje niteliği, patent atıfı, uluslararası işbirliği) ve <b>hacim puanı</b> (0–40; yayın sayısı, akademisyen sayısı, TÜBİTAK proje bütçesi, odaklanma endeksi) eksenlerinde puanlanmıştır. Bu panel, TÜBİTAK'ın web sitesindeki etkileşimli grafiklerin veri setini (134 alan, 198 üniversite, 14.149 kayıt) kullanarak seçilen üniversitenin konumunu fakülte, bölüm ve alan düzeyinde incelemeye imkân verir; bir alana tıklandığında o alandaki tüm üniversitelerin dağılımı görüntülenir.</p>
 
   <div class="selrow">
-    <div><label for="uniQ">Üniversite ara</label><input type="search" id="uniQ" placeholder="ad yazın (ör. Ege, ODTÜ, Hacettepe)" autocomplete="off"></div>
     <div><label for="uniSel">Üniversite seçin</label><select id="uniSel"></select></div>
   </div>
-  <p class="hint">Seçim yapıldığında sayfa adresi güncellenir; adresi kopyalayarak seçili üniversitenin görünümünü paylaşabilirsiniz.</p>
+  <p class="hint" id="hint" hidden>Seçim yapıldığında sayfa adresi güncellenir; adresi kopyalayarak seçili üniversitenin görünümünü paylaşabilirsiniz.</p>
 
   <div id="content" hidden>
   <div class="kpis" id="kpis"></div>
@@ -178,6 +182,14 @@ footer .sig .dev{font-style:normal;font-weight:600}
   <div class="bolgedef"><span style="--c:var(--q1)"><b>1. bölge</b>: kalite puanı ve hacim puanı ortancanın üstünde</span><span style="--c:var(--q4)"><b>4. bölge</b>: kalite puanı yüksek, hacim puanı düşük</span><span style="--c:var(--q2)"><b>2. bölge</b>: hacim puanı yüksek, kalite puanı düşük</span><span style="--c:var(--q3)"><b>3. bölge</b>: her ikisi de düşük</span></div>
   <div class="card"><div class="tbl" id="sumTbl"></div></div>
 
+  <a class="sgad" href="https://thesciencegraph.com/?utm_source=yetkinlik-analizi&amp;utm_medium=banner&amp;utm_campaign=alan-bazli-yetkinlik" target="_blank" rel="noopener" aria-label="Science Graph | Fonvia: yayınlarınıza uyan fon çağrılarını bulun (yeni sekmede açılır)">
+    <picture>
+      <source media="(max-width: 640px)" srcset="sciencegraph-banner-mobil.gif" width="600" height="400">
+      <img src="sciencegraph-banner.gif" width="1280" height="256" loading="lazy" decoding="async" alt="Science Graph | Fonvia: Yayınlarınızı okuyorum, birikiminize uyan çağrıları buluyorum. Size uymayanları hiç göstermiyorum. Nereden başlayalım? Ücretsiz deneyin: thesciencegraph.com">
+    </picture>
+  </a>
+  <p class="sgad-not">Tanıtım</p>
+
   <h2 class="secthead">Tüm alanlar</h2>
   <p class="sectlede"><span id="uniN2"></span>'nin asgari eşiği (ilgili alanda en az 3 yayın ve 3 yazar; büyük alanlarda Türkiye yayınlarının en az %0,1'i) geçtiği <span id="nInc"></span> alan. Sütun başlıklarına tıklayarak sıralayabilir, filtrelerle daraltabilirsiniz. Bölge sütunu alanın TÜBİTAK grafiğindeki konumunu gösterir:</p>
   <div class="bolgedef"><span style="--c:var(--q1)"><b>1. bölge</b>: kalite puanı ve hacim puanı ortancanın üstünde</span><span style="--c:var(--q4)"><b>4. bölge</b>: kalite puanı yüksek, hacim puanı düşük</span><span style="--c:var(--q2)"><b>2. bölge</b>: hacim puanı yüksek, kalite puanı düşük</span><span style="--c:var(--q3)"><b>3. bölge</b>: her ikisi de düşük</span></div>
@@ -192,9 +204,7 @@ footer .sig .dev{font-style:normal;font-weight:600}
     <div class="tbl" id="allTbl"></div>
   </div>
   </div>
-  <p id="empty" class="sectlede" style="padding:24px 0 40px;font-size:16px">Başlamak için yukarıdan bir üniversite seçin.</p>
-
-  <footer>
+  <footer id="footer" hidden>
     <div class="src">
       <p><b>Kaynak.</b> TÜBİTAK Bilim, Teknoloji ve Yenilik Politikaları Daire Başkanlığı, <i>Üniversitelerin Alan Bazında Yetkinlik Analizi</i>, Ankara, 2026; puanlar TÜBİTAK'ın web sitesinde yayımladığı etkileşimli "Üniversite ve Alan Yetkinlik Grafikleri" veri setinden alınmıştır (<a href="https://tubitak.gov.tr/tr/kurumsal/politikalar/universitelerin-alan-bazli-yetkinlik-analizi" target="_blank" rel="noopener">tubitak.gov.tr</a>, erişim 25.11.2026). Yayın ve atıf verileri Scopus/SciVal (2021–2024), proje verileri TÜBİTAK veri tabanı (2021–2025). Kalite göstergeleri %60, hacim göstergeleri %40 ağırlıklıdır. Bölüm listeleri YÖK "Bölümler Hakkında Genel Bilgiler" verisinden alınmıştır (26.11.2026; meslek yüksekokulları hariç).</p>
       <p><b>Yöntem notu.</b> Her alanda kalite puanı 0–60, hacim puanı 0–40 ölçeğindedir. Sıra, TÜBİTAK'ın yayımladığı resmî bir sıralama değil, alandaki üniversitelerin toplam puanına (kalite puanı + hacim puanı) göre hesaplanmış bir konumdur; bölge, alandaki üniversitelerin ortanca değerlerine göre belirlenmiştir. Birim–alan eşleştirmesi bölüm adlarına göre kural tabanlı yapılmıştır ve üniversitelerin iç yapılanmasıyla birebir örtüşmeyebilir.</p>
@@ -256,11 +266,10 @@ function loadUni(i,push){
   }
   withData=DATA.filter(a=>a.K!==undefined);
   if(push){ history.replaceState(null,'','#u='+i); }
-  document.getElementById('content').hidden=false; document.getElementById('empty').hidden=true;
+  document.getElementById('content').hidden=false; document.getElementById('footer').hidden=false; document.getElementById('hint').hidden=false;
   renderKpis(); renderChips(); renderSummary(); initFilters(); renderAll();
   document.getElementById('uniSel').value=i;
 }
-document.getElementById('uniQ').addEventListener('input',e=>fillSel(e.target.value));
 document.getElementById('uniSel').addEventListener('change',e=>{if(e.target.value!=='') loadUni(+e.target.value,true);});
 
 /* ---------- KPIs ---------- */

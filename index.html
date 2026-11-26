@@ -103,11 +103,41 @@ footer .sig a:hover{color:var(--ink);text-decoration:underline}
 .ahead table{font-size:13px}
 </style>
 <style>
-.sgad{display:block;margin:22px 0 26px;border-radius:12px;overflow:hidden;line-height:0;box-shadow:0 6px 18px rgba(80,0,20,.18);transition:transform .2s,box-shadow .2s}
+.sgad{position:relative;display:block;margin:22px 0 8px;height:256px;border-radius:12px;overflow:hidden;color:#fff;text-decoration:none;
+  background:linear-gradient(90deg,#6d0011 0%,#7a0015 30%,#8a001d 55%,#a80027 75%,#c4002e 100%);
+  box-shadow:0 6px 18px rgba(80,0,20,.18);transition:transform .2s,box-shadow .2s;font-family:Inter,"Public Sans",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .sgad:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(80,0,20,.26)}
 .sgad:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
-.sgad img{display:block;width:100%;height:auto}
-.sgad-not{margin:-18px 0 26px;font-size:11.5px;color:var(--muted);text-align:right}
+.sgad-video{position:absolute;right:56px;bottom:0;height:100%;width:auto;aspect-ratio:530/540;object-fit:cover;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 82%,transparent 100%)}
+.sgad-metin{position:relative;z-index:1;padding:24px 44px;max-width:900px;height:100%;display:flex;flex-direction:column}
+.sgad-etiket{font-size:17px;font-weight:700;letter-spacing:-.005em}
+.sgad-etiket span{font-weight:500;color:#ffd6dc;margin-left:10px;padding-left:12px;border-left:1.5px solid rgba(255,255,255,.7)}
+.sgad-yazi{margin:14px 0 0;font-size:31px;line-height:1.28;font-weight:600;letter-spacing:-.012em;min-height:3.84em}
+.sgad-imlec{display:inline-block;width:3px;height:1em;margin-left:3px;background:#fff;vertical-align:-.12em;animation:sgadImlec 1s steps(1) infinite}
+@keyframes sgadImlec{50%{opacity:0}}
+.sgad-alt{margin-top:auto;display:flex;align-items:center;gap:18px;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.sgad.bitti .sgad-alt{opacity:1;transform:none}
+.sgad-cta{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#111;font-weight:700;font-size:17px;padding:10px 22px;border-radius:999px}
+.sgad-url{font-size:17px;font-weight:500;color:#ffebee}
+.sgad-gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sgad-not{margin:0 0 26px;font-size:11.5px;color:var(--muted);text-align:right}
+@media (max-width:900px){.sgad-yazi{font-size:25px}.sgad-video{right:0}}
+@media (max-width:640px){
+  .sgad{height:400px}
+  .sgad-metin{padding:20px 22px;max-width:none}
+  .sgad-etiket{font-size:15px}
+  .sgad-yazi{font-size:24px;max-width:62%;min-height:0}
+  .sgad-video{right:-70px;height:300px;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 82%,transparent 100%),linear-gradient(180deg,transparent 0,#000 22%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 82%,transparent 100%),linear-gradient(180deg,transparent 0,#000 22%);mask-composite:intersect}
+  .sgad-alt{gap:12px;flex-wrap:wrap}
+  .sgad-cta{font-size:15px;padding:9px 18px}
+  .sgad-url{font-size:14px;text-shadow:0 1px 4px rgba(60,0,10,.6)}
+}
+@media (max-width:400px){.sgad-yazi{font-size:21px;max-width:66%}}
+@media (prefers-reduced-motion:reduce){.sgad-imlec{display:none}.sgad-alt{opacity:1;transform:none;transition:none}
 .wrap{padding:22px 16px 64px}
 h1{margin:0 0 10px}
 h1 .uniName{color:var(--brand)}
@@ -182,11 +212,14 @@ footer .sig .dev{font-style:normal;font-weight:600}
   <div class="bolgedef"><span style="--c:var(--q1)"><b>1. bölge</b>: kalite puanı ve hacim puanı ortancanın üstünde</span><span style="--c:var(--q4)"><b>4. bölge</b>: kalite puanı yüksek, hacim puanı düşük</span><span style="--c:var(--q2)"><b>2. bölge</b>: hacim puanı yüksek, kalite puanı düşük</span><span style="--c:var(--q3)"><b>3. bölge</b>: her ikisi de düşük</span></div>
   <div class="card"><div class="tbl" id="sumTbl"></div></div>
 
-  <a class="sgad" href="https://thesciencegraph.com/?utm_source=yetkinlik-analizi&amp;utm_medium=banner&amp;utm_campaign=alan-bazli-yetkinlik" target="_blank" rel="noopener" aria-label="Science Graph | Fonvia: yayınlarınıza uyan fon çağrılarını bulun (yeni sekmede açılır)">
-    <picture>
-      <source media="(max-width: 640px)" srcset="sciencegraph-banner-mobil.gif" width="600" height="400">
-      <img src="sciencegraph-banner.gif" width="1280" height="256" loading="lazy" decoding="async" alt="Science Graph | Fonvia: Yayınlarınızı okuyorum, birikiminize uyan çağrıları buluyorum. Size uymayanları hiç göstermiyorum. Nereden başlayalım? Ücretsiz deneyin: thesciencegraph.com">
-    </picture>
+  <a class="sgad" id="sgad" href="https://thesciencegraph.com/?utm_source=yetkinlik-analizi&amp;utm_medium=banner&amp;utm_campaign=alan-bazli-yetkinlik" target="_blank" rel="noopener">
+    <video class="sgad-video" src="sciencegraph-karakter.mp4" poster="sciencegraph-karakter.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <div class="sgad-metin">
+      <div class="sgad-etiket">Science Graph<span>Fonvia</span></div>
+      <p class="sgad-yazi"><span class="sgad-gizli">Yayınlarınızı okuyorum, birikiminize uyan çağrıları buluyorum. Size uymayanları hiç göstermiyorum. Nereden başlayalım?</span><span id="sgadYazi" aria-hidden="true"></span><span class="sgad-imlec" aria-hidden="true"></span></p>
+      <div class="sgad-alt"><span class="sgad-cta">Ücretsiz deneyin <span aria-hidden="true">→</span></span><span class="sgad-url">thesciencegraph.com</span></div>
+    </div>
+    <span class="sgad-gizli">(yeni sekmede açılır)</span>
   </a>
   <p class="sgad-not">Tanıtım</p>
 
@@ -410,6 +443,28 @@ document.querySelectorAll('#tswitch button').forEach(b=>b.addEventListener('clic
 let saved=null; try{saved=localStorage.getItem('yetkinlik-theme');}catch(e){}
 if(saved) setTheme(saved);
 window.addEventListener('resize',()=>{if(current&&UI!==null) selectUnit(current);});
+
+/* Science Graph banner'i: gorunur olunca yazmaya baslar, bitince dugmeyi gosterir,
+   bir sure bekleyip yeniden yazar. Ekranda degilken durur (pil ve islemci icin). */
+(function(){
+  var a=document.getElementById('sgad'); if(!a) return;
+  var yer=document.getElementById('sgadYazi'), v=a.querySelector('video');
+  var M=a.querySelector('.sgad-gizli').textContent, i=0, zaman=null, gorunur=false;
+  var azalt=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function adim(){
+    if(!gorunur){zaman=null;return;}
+    if(i<M.length){i++;yer.textContent=M.slice(0,i);zaman=setTimeout(adim,M.charAt(i-1)==='.'||M.charAt(i-1)===','?260:38);return;}
+    a.classList.add('bitti');
+    zaman=setTimeout(function(){a.classList.remove('bitti');i=0;yer.textContent='';zaman=setTimeout(adim,700);},5200);
+  }
+  if(azalt){yer.textContent=M;a.classList.add('bitti');return;}
+  if(!('IntersectionObserver' in window)){gorunur=true;v.preload='auto';v.play().catch(function(){});adim();return;}
+  new IntersectionObserver(function(e){
+    gorunur=e[0].isIntersecting;
+    if(gorunur){if(v.preload!=='auto'){v.preload='auto';} v.play().catch(function(){}); if(!zaman) adim();}
+    else{v.pause();}
+  },{threshold:.35}).observe(a);
+})();
 
 /* ---------- start ---------- */
 fillSel('');
